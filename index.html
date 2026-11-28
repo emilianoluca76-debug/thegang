@@ -100,12 +100,15 @@
                 Fai crescere il tuo progetto su <span class="text-green-400">✧TheGang✧</span>
             </h2>
             <p class="text-gray-300 max-w-2xl mx-auto text-base md:text-lg mb-8 leading-relaxed">
-                Entra a far parte della nostra community! Vuoi pubblicizzare il tuo server Discord, canale o sito web? Scopri la nostra vetrina sponsor dedicata.
+                Entra a far parte della nostra community! Vuoi pubblicizzare il tuo server Discord, canale o sito web? Scopri la nostra vetrina sponsor dedicata o personalizza il tuo ruolo decorativo.
             </p>
 
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="#sponsor-section" class="px-6 py-3 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold font-orbitron transition-all shadow-lg shadow-green-500/30 flex items-center gap-2">
                     <i class="fa-solid fa-bullhorn"></i> Diventa Sponsor
+                </a>
+                <a href="#custom-role-section" class="px-6 py-3 rounded-xl glass-card hover:bg-green-950/40 text-green-300 font-bold font-orbitron transition-all border border-green-500/40 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Ruolo Decorativo
                 </a>
                 <a href="#admin-section" class="px-6 py-3 rounded-xl glass-card hover:bg-purple-900/40 text-purple-300 font-bold font-orbitron transition-all border border-purple-500/40 flex items-center gap-2">
                     <i class="fa-solid fa-lock"></i> Area Admin
@@ -159,7 +162,7 @@
                     </ol>
                 </div>
 
-                <!-- Botto Donazione PayPal -->
+                <!-- Bottone Donazione PayPal -->
                 <div class="pt-2">
                     <a href="https://www.paypal.me/TheGangpaypal" target="_blank" rel="noopener noreferrer" 
                        class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 font-orbitron font-bold text-center block text-white shadow-xl shadow-indigo-600/40 transition-all transform hover:-translate-y-0.5">
@@ -192,6 +195,72 @@
                 </div>
             </div>
 
+        </section>
+
+        <!-- SEZIONE RUOLI DECORATIVI PERSONALIZZATI (DISCORD OAUTH2) -->
+        <section id="custom-role-section" class="glass-card rounded-3xl p-6 md:p-10 neon-border-green relative overflow-hidden">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/20 border border-green-500/40 flex items-center justify-center text-green-400 text-2xl">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-orbitron text-xl md:text-2xl font-bold text-green-400">Ruolo Decorativo su ✧TheGang✧</h3>
+                        <p class="text-xs text-gray-400">Accedi con Discord e personalizza nome e colore del tuo ruolo estetico (0 permessi)</p>
+                    </div>
+                </div>
+
+                <!-- Box Login Discord -->
+                <div id="discord-login-box" class="bg-black/40 rounded-2xl p-6 border border-gray-800 text-center space-y-4">
+                    <p class="text-sm text-gray-300">
+                        Collega il tuo account Discord per verificare la tua identità e creare o aggiornare il tuo ruolo decorativo sul server.
+                    </p>
+                    <button type="button" onclick="loginWithDiscord()"
+                            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 font-orbitron font-bold text-white text-sm transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        Accedi con Discord
+                    </button>
+                </div>
+
+                <!-- Form Ruolo Decorativo (Visibile dopo il login) -->
+                <div id="custom-role-form-box" class="hidden bg-black/40 rounded-2xl p-6 border border-gray-800 space-y-5">
+                    <div class="flex items-center justify-between bg-green-950/30 border border-green-500/30 rounded-xl px-4 py-2.5">
+                        <span id="discord-user-label" class="text-xs md:text-sm font-semibold text-green-300">
+                            Connesso con Discord
+                        </span>
+                        <button type="button" onclick="logoutDiscordRole()" class="text-xs text-gray-400 hover:text-white underline">
+                            Cambia account
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="custom-role-name" class="block text-xs font-orbitron uppercase tracking-wider text-purple-300 mb-2">
+                            Nome del Ruolo
+                        </label>
+                        <input type="text" id="custom-role-name" maxlength="28" placeholder="Es. ✧ Ombra Notturna ✧"
+                               class="w-full px-4 py-3 rounded-xl bg-black/60 border border-gray-700 text-white text-sm focus:outline-none focus:border-green-400">
+                    </div>
+
+                    <div>
+                        <label for="custom-role-color" class="block text-xs font-orbitron uppercase tracking-wider text-purple-300 mb-2">
+                            Colore del Ruolo
+                        </label>
+                        <div class="flex items-center gap-4">
+                            <input type="color" id="custom-role-color" value="#00ff66"
+                                   class="w-16 h-12 rounded-xl bg-transparent border border-gray-700 cursor-pointer">
+                            <span id="custom-role-hex" class="font-mono text-sm text-gray-300">#00ff66</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="submit-role-btn" onclick="submitCustomRole()"
+                            class="w-full py-3.5 px-6 rounded-xl bg-green-500 hover:bg-green-400 text-black font-orbitron font-bold text-sm transition-all shadow-lg shadow-green-500/30">
+                        <i class="fa-solid fa-sparkles mr-2"></i> Crea / Aggiorna Ruolo
+                    </button>
+                </div>
+
+                <!-- Messaggio Esito -->
+                <p id="role-status-msg" class="text-sm font-semibold text-center hidden"></p>
+            </div>
         </section>
 
         <!-- SEZIONE ADMIN PANEL (Login / Dashboard) -->
@@ -302,6 +371,13 @@
         // Password Segreta Admin predefinita
         const SECRET_CODE = "GANG2026";
 
+        // Configurazione OAuth2 e Bot Ruoli Decorativi
+        const DISCORD_CLIENT_ID = "INCOLLA_QUI_IL_CLIENT_ID_DEL_NUOVO_BOT";
+        const DISCORD_REDIRECT_URI = encodeURIComponent("https://emilianoluca76-debug.github.io/thegang/");
+        const ROLE_BOT_ENDPOINT = "https://INDIRIZZO_HTTPS_DEL_TUO_BOT/crea-ruolo";
+
+        let discordOAuthToken = null;
+
         // Array Iniziale Sponsor (se il localStorage è vuoto)
         const defaultSponsors = [
             { id: 1, name: "✧TheGang Official Server✧", url: "https://discord.gg/njaqbshDEV", price: "VIP Admin" }
@@ -374,6 +450,104 @@
                         </td>
                     </tr>
                 `).join('');
+            }
+        }
+
+        // Login Discord per Ruolo Decorativo
+        function loginWithDiscord() {
+            if (!DISCORD_CLIENT_ID || DISCORD_CLIENT_ID === "INCOLLA_QUI_IL_CLIENT_ID_DEL_NUOVO_BOT") {
+                setRoleStatus("Imposta prima DISCORD_CLIENT_ID nel codice del sito.", "error");
+                return;
+            }
+            const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(DISCORD_CLIENT_ID)}&response_type=token&redirect_uri=${DISCORD_REDIRECT_URI}&scope=identify`;
+            window.location.href = authUrl;
+        }
+
+        function logoutDiscordRole() {
+            discordOAuthToken = null;
+            document.getElementById("custom-role-form-box").classList.add("hidden");
+            document.getElementById("discord-login-box").classList.remove("hidden");
+            setRoleStatus("Sessione Discord scollegata.", "info");
+        }
+
+        function setRoleStatus(message, type) {
+            const el = document.getElementById("role-status-msg");
+            el.classList.remove("hidden", "text-green-400", "text-red-400", "text-yellow-300");
+            if (type === "success") el.classList.add("text-green-400");
+            else if (type === "error") el.classList.add("text-red-400");
+            else el.classList.add("text-yellow-300");
+            el.textContent = message;
+        }
+
+        async function handleDiscordOAuthCallback() {
+            if (!window.location.hash) return;
+            const params = new URLSearchParams(window.location.hash.slice(1));
+            const token = params.get("access_token");
+            if (!token) return;
+
+            discordOAuthToken = token;
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+
+            try {
+                const res = await fetch("https://discord.com/api/users/@me", {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                const profile = await res.json();
+                if (!res.ok || !profile.id) {
+                    setRoleStatus("Token Discord non valido o scaduto. Rifai l'accesso.", "error");
+                    return;
+                }
+
+                document.getElementById("discord-login-box").classList.add("hidden");
+                document.getElementById("custom-role-form-box").classList.remove("hidden");
+                document.getElementById("discord-user-label").textContent = `Connesso come ${profile.username}`;
+                setRoleStatus("Account Discord verificato! Ora scegli nome e colore del ruolo.", "success");
+            } catch (err) {
+                setRoleStatus("Errore durante il recupero del profilo Discord.", "error");
+            }
+        }
+
+        async function submitCustomRole() {
+            const roleName = document.getElementById("custom-role-name").value.trim();
+            const roleColor = document.getElementById("custom-role-color").value;
+            const btn = document.getElementById("submit-role-btn");
+
+            if (!discordOAuthToken) {
+                setRoleStatus("Devi prima accedere con Discord.", "error");
+                return;
+            }
+            if (!roleName) {
+                setRoleStatus("Inserisci un nome valido per il ruolo.", "error");
+                return;
+            }
+            if (!ROLE_BOT_ENDPOINT || ROLE_BOT_ENDPOINT.includes("INDIRIZZO_HTTPS_DEL_TUO_BOT")) {
+                setRoleStatus("Imposta prima ROLE_BOT_ENDPOINT nel codice del sito.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            setRoleStatus("Invio della richiesta al bot in corso...", "info");
+
+            try {
+                const res = await fetch(ROLE_BOT_ENDPOINT, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        access_token: discordOAuthToken,
+                        nome: roleName,
+                        colore: roleColor
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    setRoleStatus(data.messaggio || "Ruolo decorativo creato/aggiornato con successo!", "success");
+                } else {
+                    setRoleStatus(data.errore || "Il bot ha rifiutato la richiesta.", "error");
+                }
+            } catch (err) {
+                setRoleStatus("Impossibile contattare l'endpoint del bot.", "error");
+            } finally {
+                btn.disabled = false;
             }
         }
 
@@ -450,6 +624,15 @@
         // Avvio al caricamento della pagina
         window.onload = function() {
             renderLists();
+            handleDiscordOAuthCallback();
+
+            const colorPicker = document.getElementById("custom-role-color");
+            const hexLabel = document.getElementById("custom-role-hex");
+            if (colorPicker && hexLabel) {
+                colorPicker.addEventListener("input", () => {
+                    hexLabel.textContent = colorPicker.value;
+                });
+            }
 
             // Consente di premere INVIO per fare il login
             document.getElementById("admin-pass-input").addEventListener("keypress", function(e) {
